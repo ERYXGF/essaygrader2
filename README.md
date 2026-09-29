@@ -396,9 +396,15 @@ outright, and `UNKNOWN` says the opposite just as plainly.
 ### Double Application
 
 The aim is to make sure no one is interviewed twice. `Double Application` is
-`YES` when the candidate has another application in the **same or a
-neighbouring financial year** that was **live at the same time**: each was
-submitted before the other closed. An application closes when it is rejected,
+`YES` when the candidate has another application:
+
+- in the **same financial year**, whatever its timing or outcome; or
+- in a **neighbouring** financial year, if it was **live at the same time**:
+  each submitted before the other closed. This catches someone who applies
+  either side of 1 October, while a rejection followed by a next-season
+  application stays an Embargo only.
+
+An application closes when it is rejected,
 approved or put on hold (Final Approval = HOLD), on its interview date, or on
 its `Created` date if it has none (except within a season; see *Undated
 rejections* above). Because it reads the recruitment List, it catches an

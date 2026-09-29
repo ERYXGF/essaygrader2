@@ -501,9 +501,9 @@ def _apply_double_applications(
     naming the other application(s) and what became of them, in place.
 
     Judged from the List (`recruitment_list.double_applications`): another
-    application by the same person, in this or a neighbouring financial
-    year, that was live at the same time — kept as history once either is
-    rejected, approved or on hold. Looked up per job number, falling back to the person
+    application by the same person in this financial year, or one in a
+    neighbouring year that was live at the same time — kept as history once
+    either is rejected, approved or on hold. Looked up per job number, falling back to the person
     when the row's Job Number join failed. Where the List can't answer — no
     List at all, or the candidate isn't in it — the row is left unannotated
     and report_writer falls back to counting the report's own rows, so the

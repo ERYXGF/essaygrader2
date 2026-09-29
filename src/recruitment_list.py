@@ -627,14 +627,16 @@ def double_applications(
     applications: List[Application], campaign: str
 ) -> Dict[tuple, List[Application]]:
     """Maps (staff number, job number) -> the candidate's other applications
-    that overlapped it, for each application in `campaign` that has any.
+    that make it a double application, for each application in `campaign`
+    that has any.
 
-    The point is to stop one person being interviewed twice: two
-    applications live at once (`overlapped`), in the same or a neighbouring
-    financial year — which catches the rare candidate who applies either
-    side of 1 October. The flag is history, not just live state: it stays
-    once either half is rejected, approved or put on hold. A rejection on
-    one half also embargoes the other (see `embargo.find_embargoes`).
+    Within one season, any other application counts, whatever its timing or
+    outcome: applying for more than one job in a recruitment season is what
+    the column reports. Across the 1 October boundary, only an application
+    live at the same time counts (`overlapped`) — that catches the rare
+    candidate who applies either side of it, while a rejection followed by a
+    next-season application stays an embargo only. The flag is history: it
+    stays once either half is rejected, approved or put on hold.
     """
     found: Dict[tuple, List[Application]] = {}
     for staff_number, history in by_staff_number(applications).items():
@@ -643,7 +645,10 @@ def double_applications(
                 continue
             others = [
                 other for other in history
-                if other is not current and overlapped(current, other)
+                if other is not current and (
+                    campaign_of_application(other) == campaign
+                    or overlapped(current, other)
+                )
             ]
             if others:
                 found.setdefault((staff_number, current.job_number), []).extend(others)

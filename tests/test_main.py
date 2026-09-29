@@ -558,17 +558,35 @@ class TestDoubleApplicationWiring(unittest.TestCase):
         self.assertEqual([r["double_application"] for r in results], ["YES", "YES"])
         self.assertIn("not taken to interview", results[1]["double_application_detail"])
 
-    def test_an_application_closed_before_the_other_was_made_is_not_a_double(self):
-        """Interviewed and rejected on 26 Jul; the 28 Jul one is a
+    def test_the_same_season_always_counts_whatever_the_timing(self):
+        """Real case 850263: job 1 was rejected at interview on 24 Jul and
+        job 17073 submitted on 25 Jul. Not live together, but two jobs in one
+        season is a double application."""
+        results = self._apply(
+            [("04/06/2026 09:00", "850263", "LTC", "1", "NO", "REJECTED",
+              "YES", "24/07/2026"),
+             ("25/07/2026 09:00", "850263", "LTC", "17073", "", "")],
+            [{"candidate_number": "850263", "job_number": "1"},
+             {"candidate_number": "850263", "job_number": "17073"}],
+        )
+        self.assertEqual([r["double_application"] for r in results], ["YES", "YES"])
+        self.assertIn(
+            "Also applied: LTC job 1 (FY26, submitted 04 Jun 2026) — "
+            "rejected at interview on 24 Jul 2026",
+            results[1]["double_application_detail"],
+        )
+
+    def test_across_seasons_a_closed_application_is_not_a_double(self):
+        """Rejected at interview on 15 Sep (FY26); the 10 Oct (FY27) one is a
         re-application, not a double."""
         results = self._apply(
-            [("25/07/2026 09:00", "100", "LTC", "1", "NO", "REJECTED",
-              "YES", "26/07/2026"),
-             ("28/07/2026 09:00", "100", "TRI", "2", "", "")],
-            [{"candidate_number": "100", "job_number": "1"},
-             {"candidate_number": "100", "job_number": "2"}],
+            [("01/09/2026 09:00", "100", "LTC", "1", "NO", "REJECTED",
+              "YES", "15/09/2026"),
+             ("10/10/2026 09:00", "100", "TRI", "2", "", "")],
+            [{"candidate_number": "100", "job_number": "2"}],
+            campaign="FY27",
         )
-        self.assertEqual([r["double_application"] for r in results], ["NO", "NO"])
+        self.assertEqual(results[0]["double_application"], "NO")
 
     def test_a_row_without_a_job_number_falls_back_to_the_person(self):
         results = self._apply(
