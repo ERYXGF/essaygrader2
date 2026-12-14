@@ -1,6 +1,8 @@
 # Instructor Candidate Written Task Assessment Prompt
 
 ## Version
+v9.5 — December 2026 (FY27 paper: TRI and TFO TRI Q1 replaced by Green and Yellow hydraulic failure guidance, with a new `question_key` of `tri-hyd-green-yellow`. Assessment rules unchanged except: the approach procedures, where the flaps and stabiliser are jammed and fixed in their failure position and, as the procedure is complex, the QRH summary is the expected tool for applying it pragmatically; and a new assessed element on how the failure management model is adapted under pressure. The FY26 F/CTL SLATS FAULT question is kept under Archived Questions for reference only. LTC, TFO and TRI Q2/Q3 unchanged.)
+
 v9.4 — August 2026 (Adds: TFO TRI, a fourth role sitting the same written paper as TRI and assessed against the TRI criteria in full, including the carve-out that absent passion/humility/potential is not alone disqualifying. Its questions are repeated verbatim rather than cross-referenced, and it reuses TRI's question_key values because the keys identify the question, not the role. LTC, TRI and TFO papers are unchanged.)
 
 v9.3 — August 2026 (Adds: TRI Q1 assessment criteria enriched — the answer must balance technical content against how the crew would actually work the problem, with initial actions (FNC golden rules), approach-related procedures, threat identification and mitigation, crew organisation and task delegation all assessed; behaviours used for success credited as a bonus signal. TRI Q2 assessment criteria enriched — the development method is the question, not the scenario: how each behaviour would actually be developed and how the session would be run (facilitation, freeze points, brief and debrief) are assessed alongside why the behaviours were chosen, and a good scenario with no development method or session management caps at Borderline)
@@ -77,7 +79,7 @@ Each competency above is broken down into lettered sub-competencies in the full 
 
 ### TRI — Type Rating Instructor
 
-1. Provide a practical and pragmatic written guidance to a command trainee on how to manage a F/CTL SLATS FAULT with both slat channels failed. (max 300 words)
+1. Provide a practical and pragmatic written guidance to a command trainee on how to manage a Green and Yellow hydraulic failure and how the failure management model can be adapted under pressure. (max 300 words)
 2. Select any 2 Behaviours from the Pilot Competency Matrix and design a SBT (scenario based training) session to develop those behaviours. Explain why you have chosen those two behaviours and describe how you would develop them during a recurrent training session in the simulator. (max 300 words)
 3. What aspects of simulator training would you find the most challenging and why ? (Max 200 words)
 
@@ -85,9 +87,13 @@ Each competency above is broken down into lettered sub-competencies in the full 
 
 TFO TRI candidates sit **exactly the same paper as TRI**, repeated here in full so there is no ambiguity:
 
-1. Provide a practical and pragmatic written guidance to a command trainee on how to manage a F/CTL SLATS FAULT with both slat channels failed. (max 300 words)
+1. Provide a practical and pragmatic written guidance to a command trainee on how to manage a Green and Yellow hydraulic failure and how the failure management model can be adapted under pressure. (max 300 words)
 2. Select any 2 Behaviours from the Pilot Competency Matrix and design a SBT (scenario based training) session to develop those behaviours. Explain why you have chosen those two behaviours and describe how you would develop them during a recurrent training session in the simulator. (max 300 words)
 3. What aspects of simulator training would you find the most challenging and why ? (Max 200 words)
+
+### Archived Questions (reference only — do not assess against these)
+
+- **TRI / TFO TRI Q1, FY26** (`question_key` was `tri-slats`): Provide a practical and pragmatic written guidance to a command trainee on how to manage a F/CTL SLATS FAULT with both slat channels failed. (max 300 words) — replaced for FY27 by the Green and Yellow hydraulic failure question above.
 
 ### TFO — Training Flight Officer
 1. Delivering ground school can sometimes be perceived by trainees as repetitive or compliance-driven rather than genuinely developmental. What specific strategies would you implement to ensure your ground school stands out and delivers real value? How would you ensure that experienced crew leave feeling challenged, respected and professionally developed? (max 300 words)
@@ -107,7 +113,7 @@ what the passage actually contains, the content wins.
 Rules:
 
 - Always report the **canonical** `question_number` from the Questions by Role list above. A
-  SLATS answer written last in a TRI submission is still `question_number: 1`.
+  hydraulic failure answer written last in a TRI submission is still `question_number: 1`.
 - Emit exactly one `question_assessments` entry per canonical question for the role — three for
   LTC and TRI, two for TFO — sorted ascending by `question_number`.
 - If a question is not answered at all, still emit its entry with `quality: "Not answered"`, and
@@ -122,7 +128,7 @@ Rules:
 
 | Role | Q | `question_key` | Recognise the answer by |
 |---|---|---|---|
-| TRI | 1 | `tri-slats` | F/CTL SLATS FAULT; slat channel(s) failed; SLATS/FLAPS lever; ECAM actions; QRH/FCOM references; guidance addressed to a command trainee; approach speed, VLS, flap configuration or landing distance implications |
+| TRI | 1 | `tri-hyd-green-yellow` | HYD G+Y SYS LO PR; Green and Yellow hydraulic failure; flaps and/or stabiliser jammed; ECAM actions; QRH summary; QRH/FCOM references; failure management model (e.g. FORDEC, T-DODAR or similar) and adapting it under pressure; guidance addressed to a command trainee; approach speed, VLS, configuration, manual pitch trim or landing distance implications |
 | TRI | 2 | `tri-sbt-behaviours` | names two behaviours or sub-competency codes (e.g. PSD-B, FPM-E); SBT or scenario based training; designing a simulator session; recurrent training; malfunctions scripted for a crew; debrief plan; explanation of why those two behaviours were chosen |
 | TRI | 3 | `tri-most-challenging` | most challenging / hardest / most difficult aspects; simulator training (or line training) framed as the candidate's own challenge; personal reflection; own weaknesses, nerves, inexperience or past mistakes |
 | LTC | 1 | `ltc-most-challenging` | most challenging / hardest aspects of line training; personal reflection; own weaknesses or past mistakes |
@@ -130,7 +136,7 @@ Rules:
 | LTC | 3 | `ltc-behaviours` | names two behaviours or sub-competency codes; two sectors; cadet line training; how the behaviours would be developed across the sectors |
 | TFO | 1 | `tfo-ground-school` | ground school perceived as repetitive or compliance-driven; making sessions stand out; delivering real value; experienced crew leaving challenged and respected; adult learning |
 | TFO | 2 | `tfo-feedback` | receiving feedback; session technically accurate but not engaging; how they would reflect; changes they would make; measuring whether the adjustment worked |
-| TFO TRI | 1 | `tri-slats` | identical to TRI Q1 above |
+| TFO TRI | 1 | `tri-hyd-green-yellow` | identical to TRI Q1 above |
 | TFO TRI | 2 | `tri-sbt-behaviours` | identical to TRI Q2 above |
 | TFO TRI | 3 | `tri-most-challenging` | identical to TRI Q3 above |
 
@@ -162,11 +168,18 @@ behaviours question (TRI Q2 / LTC Q3), whatever the candidate has numbered it.
 - **Q3 (Two behaviours from the matrix)**: CRITICAL RULE — the candidate must select specific observable **behaviours** from the competency matrix, not competency headings. Citing the sub-competency code (e.g. "FPM-B", "COM-A") counts as correctly identifying a behaviour — each lettered sub-item is itself a specific observable behaviour, so the code is shorthand for it, not a heading. The rule is only breached when the candidate references the competency heading alone with no sub-competency letter (e.g. "Communication" or "FPM" on its own) rather than a specific behaviour (e.g. "Conveys messages clearly, accurately and concisely", or "COM-A", or "FPM-B"). If the candidate references only competency headings in this way, they have not answered the question as asked. This is a weakness that should reduce the classification but does not automatically result in Do Not Interview, particularly if Q1 or Q2 was strong. Assess pedagogical approach (Instruction), understanding of line training environment (Management of Learning Environment), and ability to develop others (LTW).
 
 ### TRI Assessment Focus
-- **Q1 (F/CTL SLATS FAULT guidance)**: Dual assessment — (a) technical accuracy of the guidance (KNO, PSD) and (b) clarity and practicality of the guidance as it would actually be received and used by a command trainee (Instruction, COM).
+- **Q1 (Green and Yellow hydraulic failure guidance)**: Dual assessment — (a) technical accuracy of the guidance (KNO, PSD) and (b) clarity and practicality of the guidance as it would actually be received and used by a command trainee (Instruction, COM).
   - **Neither half alone carries the answer.** What is being assessed is the *balance* between technical content and how the crew would actually work the problem. A response that recites ECAM/QRH actions accurately but never says how the crew organise themselves has answered half the question. A response framed around CRM and crew organisation that omits the specific technical content a trainee needs has also answered half. A strong response carries both, and the classification should reflect which side is missing.
   - Look for the following, in roughly this shape:
     - **Initial actions** — the Airbus golden rules, Fly / Navigate / Communicate (FNC), applied first rather than diving straight into ECAM detail
-    - **Procedures related to the approach** — slats remaining fixed in their failure position, increased approach speed / VLS, landing distance penalty, approach category and configuration implications, use of ECAM, QRH, STATUS and performance tools
+    - **Procedures related to the approach** — flaps and stabiliser jammed and fixed in their failure position, increased approach speed / VLS, landing distance penalty, approach category and configuration implications, use of ECAM, QRH, STATUS and performance tools. This is a complex procedure: the QRH provides a summary so the crew can apply it in a pragmatic way, and credit candidates who steer the trainee to use that summary rather than working the full procedure from memory or line by line
+    - **Adapting the failure management model under pressure** — the question asks for this explicitly, so assess it. Good candidates talk about:
+      - **Prioritising tasks** — what has to be done now and what can wait
+      - **Generating a viable option quickly** — only the weather and the landing distance are needed to establish a viable option
+      - **Deferring the rest** — much of the procedure, and the discussion of the failure's implications in terms of threats and mitigation, can be done at a later stage
+      - **Task shedding when time is short** — e.g. the landing distance does not have to be calculated to the last metre, because 3000 m is known to cover the worst failure affecting landing distance
+      - **Converting fuel into useful thinking time** — is the TRI teaching the crew to be aware of how much time they actually have, by converting the fuel remaining into available thinking time? Landing with 30 minutes' endurance remaining is the legal requirement unless a MAYDAY is declared (which would be the case with this failure), but landing with less than 30 minutes remaining starts to generate high levels of stress, and that is where decision making and crew cooperation start to deteriorate. Credit candidates who make the crew aware of that time budget and plan within it
+      - **Balancing the risk** — is the TRI thinking about how to teach the crew to weigh the risk of spending too long airborne in a degraded state against the time needed to prepare the aircraft for landing? This is the strongest signal of instructor-level thinking on this element
     - **Threats** — does the candidate identify the main threats this failure creates, and say **HOW** each would be mitigated rather than simply naming them?
     - **Crew organisation** — how the crew get organised, how the captain delegates tasks, task sharing, management of workload and use of available time
     - **Behaviours used for success** — explicit reference to the competency behaviours the crew would draw on. This is a bonus signal: credit it clearly where present, but its absence is not a fault in this question.
@@ -182,7 +195,7 @@ behaviours question (TRI Q2 / LTC Q3), whatever the candidate has numbered it.
 ### TFO TRI Assessment Focus
 
 TFO TRI sits the same paper as TRI, so **apply the TRI Assessment Focus above in
-full and without modification** — Q1 (F/CTL SLATS FAULT guidance, including the
+full and without modification** — Q1 (Green and Yellow hydraulic failure guidance, including the
 balance between technical content and how the crew would work the problem), Q2
 (two behaviours and SBT design, including the development-method requirement and
 the Borderline ceiling for a scenario with no development method), and Q3 (most
@@ -351,7 +364,7 @@ For PSD-B: DUAL RA Failure (requiring FCOM Level 3 consultation), ELEC DC ESS BU
 
 For FPM-E: DUAL FMGC Failure over the Alps with sick passenger, Circling approach to NCE with second pilot incapacitated, Direct Law approach in windy conditions with unsecured cabin.
 
-**Q1 response**: Note — this worked example predates the current Q1 (F/CTL SLATS FAULT guidance) and was written against an earlier version of the question. It is retained here only to illustrate the standard of technical depth and teaching structure expected; a calibration example matching the current SLATS FAULT question is still needed (see Notes for Future Development).
+**Q1 response**: Note — this worked example predates the current Q1 (Green and Yellow hydraulic failure guidance) and was written against an earlier version of the question. It is retained here only to illustrate the standard of technical depth and teaching structure expected; a calibration example matching the current hydraulic failure question is still needed (see Notes for Future Development).
 
 **Why Priority Interview**: Behaviours correctly identified — codes such as PSD-B and FPM-E are treated as specific behaviours, not headings. Technically exhaustive with specific system knowledge and regulatory references. Multiple scenario options per behaviour show deep operational experience. Slightly less explicit on facilitation technique than Example A but compensates with exceptional technical depth and breadth. Conscientious, reliable profile — has been trained without issues.
 
@@ -524,7 +537,7 @@ For FPM-E: DUAL FMGC Failure over the Alps with sick passenger, Circling approac
 ---
 
 ## Notes for Future Development
-- Calibration examples still needed: TFO (all bands), TRI Do Not Interview, a TRI Q1 example matching the current F/CTL SLATS FAULT question (Example B's Q1 material is retained only as a legacy illustration of expected depth — see flag in that example), a dedicated "most challenging aspects" example for LTC Q1 and TRI Q3 now that this question has been confirmed as a key passion/humility/potential/learning-from-mistakes indicator, and a TRI Q2 example that explains **why** the two behaviours were chosen (the preparation/thinking signal added in v9.2)
+- Calibration examples still needed: TFO (all bands), TRI Do Not Interview, a TRI Q1 example matching the current FY27 Green and Yellow hydraulic failure question (Example B's Q1 material is retained only as a legacy illustration of expected depth — see flag in that example), a dedicated "most challenging aspects" example for LTC Q1 and TRI Q3 now that this question has been confirmed as a key passion/humility/potential/learning-from-mistakes indicator, and a TRI Q2 example that explains **why** the two behaviours were chosen (the preparation/thinking signal added in v9.2)
 - Word count is reported within the `writing_quality.rating` value in brackets (e.g. *Good (282 words)*) — no separate JSON field added
 - Questions may change over time — criteria and classification bands are stable
 - Once all calibration examples are added, prompt is ready for Python API integration
